@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Wake On LAN</title>
+  <style>
+    ::selection {
+      background-color: #689d6a;
+      color: #3c3836;
+    } 
+
+    body {
+      background-color: #3c3836;
+      color: #d5c4a1;
+      font-family: "JetBrains Mono";
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      height: 100svh;
+      width: 100svw;
+      font-size: 24px;
+    }
+    
+    button {
+      padding: 8px;
+      font-size: 36px;
+      border: 2px solid #d5c4a1;
+      border-radius: 8px;
+      color: #d5c4a1;
+      background-color: #3c3836;
+      font-family: "JetBrains Mono";
+    }
+    
+    button:hover {
+      background-color: #d5c4a1;
+      color: #3c3836;
+      cursor: pointer;
+    }
+    
+    button:active {
+      background-color: #a89984;
+      border-color: #a89984;
+    }
+    
+    #status {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Wake On LAN</h1>
+  <button onclick="wake()">
+    Wake
+  </button>
+  <pre id="status"></pre>
+  <script>
+    function wake() {
+      fetch('/wake', { method: 'POST' })
+        .then(response => response.text())
+        .then(data => {
+          console.log(data);
+          document.getElementById('status').textContent += `${data}\n`;
+          document.getElementById('status').style.color = 'green';
+        })
+        .catch(error => {
+          console.error(error);
+          document.getElementById('status').textContent = `Error: ${error}`;
+          document.getElementById('status').style.color = 'red';
+        });
+    }
+  </script>
+</body>
+</html>
